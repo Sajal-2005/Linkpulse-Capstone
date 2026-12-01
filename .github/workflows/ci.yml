@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: linkpulse
+          POSTGRES_PASSWORD: linkpulse
+          POSTGRES_DB: linkpulse
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U linkpulse"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      TEST_DATABASE_ADMIN_URL: postgresql://linkpulse:linkpulse@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check app tests scripts
+      - run: bandit -q -r app -ll -ii
+      - run: pytest -q --junitxml=reports/pytest.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-results
+          path: reports/pytest.xml
+
+  image:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target runtime -t linkpulse:ci .
+      - run: docker run --rm linkpulse:ci python -c "import app; print('image import ok')"
