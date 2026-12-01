@@ -2,14 +2,6 @@
 
 **A link shortener with live click analytics, delivered by a complete DevOps platform.**
 
-LinkPulse is the application used for the *Capstone — End-to-End DevOps Automation Platform*
-(120 marks). The repository is not only the Flask service: it contains the CI/CD pipeline,
-container build, Kubernetes blue-green deployment, Terraform and Ansible automation,
-Prometheus/Grafana monitoring, ELK logging and the security controls that tie them together.
-
-> **Author:** Sajal · 2301010367
->
-> **Repository:** <https://github.com/Sajal-2005/Linkpulse-Capstone>
 
 ---
 
