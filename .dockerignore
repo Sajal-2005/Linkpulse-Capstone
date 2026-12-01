@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+reports
+logs
+backups
+docs/report
+*.pdf
+.env
+.DS_Store

@@ -1,0 +1,29 @@
+name: linkpulse-ci
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: linkpulse_test
+      POSTGRES_USER: linkpulse
+      POSTGRES_PASSWORD: linkpulse-test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linkpulse -d linkpulse_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  test:
+    build:
+      context: .
+      target: test
+    environment:
+      TEST_DATABASE_ADMIN_URL: postgresql://linkpulse:linkpulse-test@db:5432/linkpulse_test
+      LOG_LEVEL: WARNING
+      LOG_FORMAT: text
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "-m", "pytest", "-q", "--junitxml=/tmp/reports/pytest.xml"]
+    volumes:
+      - ./reports:/tmp/reports
