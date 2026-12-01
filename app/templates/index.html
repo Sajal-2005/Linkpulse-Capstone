@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}LinkPulse · link analytics{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Short links · live analytics</p>
+    <h1>Every link,<br>measured.</h1>
+    <p class="lede">
+      Shorten a destination and watch clicks, devices and referrers arrive in real time.
+      The same service is exercised by the CI pipeline, shipped as a container and
+      deployed blue-green on Kubernetes.
+    </p>
+    <div class="hero-meta">
+      <span id="build-tag">build {{ config.SETTINGS.git_sha }}</span>
+      <span>v{{ config.SETTINGS.app_version }}</span>
+      <span>{{ config.SETTINGS.build_date }}</span>
+    </div>
+  </div>
+
+  <form class="card create" id="create-form" autocomplete="off">
+    <h2>Create a short link</h2>
+    <label for="target_url">Destination URL</label>
+    <input id="target_url" name="target_url" type="url" required
+           placeholder="https://example.com/a/long/path">
+    <div class="row">
+      <div>
+        <label for="slug">Custom slug <span class="hint">optional</span></label>
+        <input id="slug" name="slug" type="text" maxlength="32" placeholder="launch-notes">
+      </div>
+      <div>
+        <label for="title">Title <span class="hint">optional</span></label>
+        <input id="title" name="title" type="text" maxlength="120" placeholder="Launch notes">
+      </div>
+    </div>
+    <button class="primary" type="submit">Shorten link</button>
+    <p class="form-note">Only http and https destinations are accepted.</p>
+  </form>
+</section>
+
+<section class="stat-grid" aria-label="Summary">
+  <article class="card stat">
+    <p class="stat-label">Links</p>
+    <p class="stat-value" data-stat="total_links">{{ summary.total_links }}</p>
+    <p class="stat-foot">{{ summary.active_links }} active</p>
+  </article>
+  <article class="card stat">
+    <p class="stat-label">Total clicks</p>
+    <p class="stat-value" data-stat="total_clicks">{{ summary.total_clicks }}</p>
+    <p class="stat-foot">{{ summary.average_clicks_per_link }} per link</p>
+  </article>
+  <article class="card stat">
+    <p class="stat-label">Last 24 hours</p>
+    <p class="stat-value" data-stat="clicks_24h">{{ summary.clicks_24h }}</p>
+    <p class="stat-foot">clicks recorded</p>
+  </article>
+  <article class="card stat">
+    <p class="stat-label">Links with traffic</p>
+    <p class="stat-value" data-stat="clicked_links">{{ summary.clicked_links }}</p>
+    <p class="stat-foot">of {{ summary.total_links }} total</p>
+  </article>
+</section>
+
+<section class="split">
+  <article class="card chart-card">
+    <header class="card-head">
+      <div>
+        <h2>Click activity</h2>
+        <p class="muted">Last 14 days</p>
+      </div>
+      <span class="badge" id="chart-total">{{ summary.total_clicks }} total</span>
+    </header>
+    <canvas id="clicks-chart" height="220"
+            data-series='{{ series | tojson }}'></canvas>
+  </article>
+
+  <article class="card endpoint-card">
+    <h2>Service endpoints</h2>
+    <ul class="endpoint-list">
+      <li><code>GET /s/{slug}</code><span>302 redirect + click</span></li>
+      <li><code>GET /api/stats</code><span>aggregates</span></li>
+      <li><code>GET /health/ready</code><span>database probe</span></li>
+      <li><code>GET /metrics</code><span>Prometheus</span></li>
+    </ul>
+  </article>
+</section>
+
+<section class="card table-card">
+  <header class="card-head">
+    <div>
+      <h2>Links</h2>
+      <p class="muted"><span id="link-count">{{ total }}</span> stored</p>
+    </div>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search slug, title or URL">
+      <select id="status-filter">
+        <option value="">All states</option>
+        <option value="active">Active</option>
+        <option value="paused">Paused</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="table-wrap">
+    <table id="links-table">
+      <thead>
+        <tr>
+          <th>Short link</th>
+          <th>Destination</th>
+          <th class="num">Clicks</th>
+          <th>State</th>
+          <th>Created</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for link in links %}
+        <tr data-slug="{{ link.slug }}">
+          <td>
+            <a class="slug" href="{{ url_for('public.link_detail', slug=link.slug) }}">{{ link.slug }}</a>
+          </td>
+          <td class="target">
+            <span class="target-title">{{ link.title or 'Untitled link' }}</span>
+            <span class="target-url">{{ link.target_url }}</span>
+          </td>
+          <td class="num">{{ link.click_count }}</td>
+          <td>
+            <span class="state {{ 'on' if link.is_active else 'off' }}">
+              {{ 'active' if link.is_active else 'paused' }}
+            </span>
+          </td>
+          <td class="muted">{{ link.created_at.strftime('%d %b %Y') }}</td>
+          <td class="actions">
+            <button class="ghost copy" data-url="{{ base_url }}/s/{{ link.slug }}">Copy</button>
+            <button class="ghost toggle" data-active="{{ 'true' if link.is_active else 'false' }}">
+              {{ 'Pause' if link.is_active else 'Resume' }}
+            </button>
+            <button class="ghost danger delete">Delete</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="empty">No links yet. Create the first one above.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ link.slug }} · LinkPulse{% endblock %}
+{% block content %}
+<section class="detail-head">
+  <div>
+    <a class="back" href="{{ url_for('public.dashboard') }}">← All links</a>
+    <h1>{{ link.title or link.slug }}</h1>
+    <p class="shortline">
+      <code>{{ base_url }}/s/{{ link.slug }}</code>
+      <button class="ghost copy" data-url="{{ base_url }}/s/{{ link.slug }}">Copy</button>
+    </p>
+    <p class="target-url">{{ link.target_url }}</p>
+  </div>
+  <div class="detail-stats">
+    <div><span class="stat-value">{{ link.click_count }}</span><span class="stat-label">clicks</span></div>
+    <div><span class="stat-value">{{ devices | length }}</span><span class="stat-label">device types</span></div>
+    <div>
+      <span class="state {{ 'on' if link.is_active else 'off' }}">
+        {{ 'active' if link.is_active else 'paused' }}
+      </span>
+      <span class="stat-label">state</span>
+    </div>
+  </div>
+</section>
+
+<section class="split">
+  <article class="card">
+    <h2>Devices</h2>
+    {% set total = link.click_count or 1 %}
+    <ul class="device-list">
+      {% for device in devices %}
+      <li>
+        <span>{{ device.device }}</span>
+        <span class="bar"><i style="width: {{ (device.clicks / total * 100) | round(1) }}%"></i></span>
+        <strong>{{ device.clicks }}</strong>
+      </li>
+      {% else %}
+      <li class="muted">No clicks recorded yet.</li>
+      {% endfor %}
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>Link record</h2>
+    <dl class="meta-list">
+      <dt>Created</dt><dd>{{ link.created_at.strftime('%d %b %Y %H:%M UTC') }}</dd>
+      <dt>Updated</dt><dd>{{ link.updated_at.strftime('%d %b %Y %H:%M UTC') }}</dd>
+      <dt>Last click</dt>
+      <dd>{{ link.last_clicked_at.strftime('%d %b %Y %H:%M UTC') if link.last_clicked_at else '—' }}</dd>
+      <dt>Slug</dt><dd><code>{{ link.slug }}</code></dd>
+    </dl>
+  </article>
+</section>
+
+<section class="card table-card">
+  <header class="card-head">
+    <h2>Recent clicks</h2>
+    <span class="badge">newest first</span>
+  </header>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>When (UTC)</th><th>Device</th><th>Referrer</th><th>Fingerprint</th></tr></thead>
+      <tbody>
+        {% for click in clicks %}
+        <tr>
+          <td>{{ click.clicked_at.strftime('%d %b %H:%M:%S') }}</td>
+          <td><span class="state on">{{ click.device }}</span></td>
+          <td class="target-url">{{ click.referrer or 'direct' }}</td>
+          <td><code>{{ click.ip_fingerprint }}</code></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">Share this link to collect the first click.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

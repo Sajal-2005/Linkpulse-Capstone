@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LinkPulse{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23167E79'/><path d='M12 20l8-8M11 13h4m6 6h-4' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('public.dashboard') }}">
+      <span class="brand-mark">LP</span>
+      <span class="brand-name">LinkPulse</span>
+    </a>
+    <nav class="topnav">
+      <span class="status-pill" id="api-status"><span class="dot"></span> API ready</span>
+      <a href="{{ url_for('public.dashboard') }}">Dashboard</a>
+      <a href="/api/version">Build</a>
+      <a class="nav-cta" href="/health/ready">Readiness</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>LinkPulse · {{ config.SETTINGS.app_version }} · {{ config.SETTINGS.git_sha }}</span>
+    <span>Delivery platform capstone · Sajal 2301010367</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
