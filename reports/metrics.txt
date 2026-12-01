@@ -1,0 +1,202 @@
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 181326.0
+python_gc_objects_collected_total{generation="1"} 15959.0
+python_gc_objects_collected_total{generation="2"} 2159.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 135.0
+python_gc_collections_total{generation="1"} 12.0
+python_gc_collections_total{generation="2"} 1.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="15",patchlevel="2",version="3.15.2"} 1.0
+# HELP linkpulse_http_requests_total HTTP requests processed by the application.
+# TYPE linkpulse_http_requests_total counter
+linkpulse_http_requests_total{endpoint="public.dashboard",method="GET",status="200"} 1.0
+linkpulse_http_requests_total{endpoint="health.version",method="GET",status="200"} 1.0
+linkpulse_http_requests_total{endpoint="health.live",method="GET",status="200"} 3.0
+linkpulse_http_requests_total{endpoint="health.ready",method="GET",status="200"} 2.0
+linkpulse_http_requests_total{endpoint="api.stats",method="GET",status="200"} 1.0
+linkpulse_http_requests_total{endpoint="public.follow",method="GET",status="302"} 21696.0
+linkpulse_http_requests_total{endpoint="metrics.scrape",method="GET",status="200"} 587.0
+linkpulse_http_requests_total{endpoint="api.create_link",method="POST",status="201"} 1.0
+linkpulse_http_requests_total{endpoint="api.get_link",method="GET",status="200"} 1.0
+linkpulse_http_requests_total{endpoint="api.delete_link",method="DELETE",status="204"} 1.0
+# HELP linkpulse_http_requests_created HTTP requests processed by the application.
+# TYPE linkpulse_http_requests_created gauge
+linkpulse_http_requests_created{endpoint="public.dashboard",method="GET",status="200"} 1.7961313623989959e+09
+linkpulse_http_requests_created{endpoint="health.version",method="GET",status="200"} 1.7961313624124851e+09
+linkpulse_http_requests_created{endpoint="health.live",method="GET",status="200"} 1.7961313624228742e+09
+linkpulse_http_requests_created{endpoint="health.ready",method="GET",status="200"} 1.79613136243402e+09
+linkpulse_http_requests_created{endpoint="api.stats",method="GET",status="200"} 1.796131362446961e+09
+linkpulse_http_requests_created{endpoint="public.follow",method="GET",status="302"} 1.7961313625377789e+09
+linkpulse_http_requests_created{endpoint="metrics.scrape",method="GET",status="200"} 1.796131362541943e+09
+linkpulse_http_requests_created{endpoint="api.create_link",method="POST",status="201"} 1.796131703471582e+09
+linkpulse_http_requests_created{endpoint="api.get_link",method="GET",status="200"} 1.796131703500136e+09
+linkpulse_http_requests_created{endpoint="api.delete_link",method="DELETE",status="204"} 1.796131703552064e+09
+# HELP linkpulse_http_request_duration_seconds Wall-clock duration of HTTP requests.
+# TYPE linkpulse_http_request_duration_seconds histogram
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="0.005",method="GET"} 0.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="0.01",method="GET"} 0.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="0.025",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="0.05",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="0.1",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="0.25",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="0.5",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="1.0",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="2.5",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="5.0",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.dashboard",le="+Inf",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_count{endpoint="public.dashboard",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_sum{endpoint="public.dashboard",method="GET"} 0.016240290977293625
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="0.005",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="0.01",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="0.025",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="0.05",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="0.1",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="0.25",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="0.5",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="1.0",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="2.5",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="5.0",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.version",le="+Inf",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_count{endpoint="health.version",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_sum{endpoint="health.version",method="GET"} 7.562499376945198e-05
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="0.005",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="0.01",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="0.025",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="0.05",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="0.1",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="0.25",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="0.5",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="1.0",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="2.5",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="5.0",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.live",le="+Inf",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_count{endpoint="health.live",method="GET"} 3.0
+linkpulse_http_request_duration_seconds_sum{endpoint="health.live",method="GET"} 0.00020112600759603083
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="0.005",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="0.01",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="0.025",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="0.05",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="0.1",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="0.25",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="0.5",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="1.0",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="2.5",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="5.0",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="health.ready",le="+Inf",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_count{endpoint="health.ready",method="GET"} 2.0
+linkpulse_http_request_duration_seconds_sum{endpoint="health.ready",method="GET"} 0.0015109169762581587
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="0.005",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="0.01",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="0.025",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="0.05",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="0.1",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="0.25",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="0.5",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="1.0",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="2.5",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="5.0",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.stats",le="+Inf",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_count{endpoint="api.stats",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_sum{endpoint="api.stats",method="GET"} 0.002262624999275431
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="0.005",method="GET"} 21518.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="0.01",method="GET"} 21695.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="0.025",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="0.05",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="0.1",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="0.25",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="0.5",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="1.0",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="2.5",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="5.0",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="public.follow",le="+Inf",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_count{endpoint="public.follow",method="GET"} 21696.0
+linkpulse_http_request_duration_seconds_sum{endpoint="public.follow",method="GET"} 49.04164296621457
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="0.005",method="GET"} 382.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="0.01",method="GET"} 586.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="0.025",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="0.05",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="0.1",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="0.25",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="0.5",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="1.0",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="2.5",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="5.0",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="metrics.scrape",le="+Inf",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_count{endpoint="metrics.scrape",method="GET"} 587.0
+linkpulse_http_request_duration_seconds_sum{endpoint="metrics.scrape",method="GET"} 2.584417144622421
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="0.005",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="0.01",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="0.025",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="0.05",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="0.1",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="0.25",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="0.5",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="1.0",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="2.5",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="5.0",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.create_link",le="+Inf",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_count{endpoint="api.create_link",method="POST"} 1.0
+linkpulse_http_request_duration_seconds_sum{endpoint="api.create_link",method="POST"} 0.0024751249875407666
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="0.005",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="0.01",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="0.025",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="0.05",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="0.1",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="0.25",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="0.5",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="1.0",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="2.5",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="5.0",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.get_link",le="+Inf",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_count{endpoint="api.get_link",method="GET"} 1.0
+linkpulse_http_request_duration_seconds_sum{endpoint="api.get_link",method="GET"} 0.0019480409973766655
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="0.005",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="0.01",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="0.025",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="0.05",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="0.1",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="0.25",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="0.5",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="1.0",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="2.5",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="5.0",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_bucket{endpoint="api.delete_link",le="+Inf",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_count{endpoint="api.delete_link",method="DELETE"} 1.0
+linkpulse_http_request_duration_seconds_sum{endpoint="api.delete_link",method="DELETE"} 0.0022327920014504343
+# HELP linkpulse_http_request_duration_seconds_created Wall-clock duration of HTTP requests.
+# TYPE linkpulse_http_request_duration_seconds_created gauge
+linkpulse_http_request_duration_seconds_created{endpoint="public.dashboard",method="GET"} 1.796131362399023e+09
+linkpulse_http_request_duration_seconds_created{endpoint="health.version",method="GET"} 1.796131362412502e+09
+linkpulse_http_request_duration_seconds_created{endpoint="health.live",method="GET"} 1.796131362422888e+09
+linkpulse_http_request_duration_seconds_created{endpoint="health.ready",method="GET"} 1.796131362434035e+09
+linkpulse_http_request_duration_seconds_created{endpoint="api.stats",method="GET"} 1.796131362446978e+09
+linkpulse_http_request_duration_seconds_created{endpoint="public.follow",method="GET"} 1.7961313625377972e+09
+linkpulse_http_request_duration_seconds_created{endpoint="metrics.scrape",method="GET"} 1.7961313625419579e+09
+linkpulse_http_request_duration_seconds_created{endpoint="api.create_link",method="POST"} 1.7961317034715981e+09
+linkpulse_http_request_duration_seconds_created{endpoint="api.get_link",method="GET"} 1.796131703500152e+09
+linkpulse_http_request_duration_seconds_created{endpoint="api.delete_link",method="DELETE"} 1.79613170355208e+09
+# HELP linkpulse_http_requests_in_flight Requests currently being served.
+# TYPE linkpulse_http_requests_in_flight gauge
+linkpulse_http_requests_in_flight 1.0
+# HELP linkpulse_links Stored links by state.
+# TYPE linkpulse_links gauge
+linkpulse_links{state="total"} 5.0
+linkpulse_links{state="active"} 4.0
+# HELP linkpulse_clicks Total recorded clicks.
+# TYPE linkpulse_clicks gauge
+linkpulse_clicks 954.0
+# HELP linkpulse_database_up 1 when the database answered the readiness probe.
+# TYPE linkpulse_database_up gauge
+linkpulse_database_up 1.0
+# HELP linkpulse_build_info Build metadata of the running image.
+# TYPE linkpulse_build_info gauge
+linkpulse_build_info{git_sha="local-dev",version="1.0.0"} 1.0

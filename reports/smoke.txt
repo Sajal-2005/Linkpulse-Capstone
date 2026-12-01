@@ -1,0 +1,9 @@
+LinkPulse smoke test against http://127.0.0.1:8090
+  ok    liveness                     200
+  ok    readiness                    200
+  ok    create link                  201
+  ok    redirect                     302
+  ok    click captured               1
+  ok    metrics scrape               200
+  ok    delete link                  204
+smoke test passed

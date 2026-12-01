@@ -7,7 +7,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Sajal-ethara/linkpulse.git
+    repoURL: https://github.com/Sajal-2005/Linkpulse-Capstone.git
     targetRevision: main
     path: k8s
   destination:

@@ -1,0 +1,18 @@
+Kubernetes manifests parsed: 13 files, 20 documents
+  Application              1
+  ConfigMap                1
+  Deployment               2
+  HorizontalPodAutoscaler  1
+  Kustomization            1
+  Namespace                1
+  NetworkPolicy            4
+  PodDisruptionBudget      2
+  Secret                   1
+  Service                  4
+  ServiceMonitor           1
+  StatefulSet              1
+
+Compose services: db, app, prometheus, grafana, elasticsearch, logstash, kibana
+Compose networks: frontend, backend, logging
+Prometheus alert rules: 6
+Grafana dashboard panels: 8
