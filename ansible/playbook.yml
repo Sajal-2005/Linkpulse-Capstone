@@ -1,0 +1,6 @@
+---
+- name: Apply LinkPulse cluster policies
+  hosts: local
+  gather_facts: false
+  roles:
+    - platform

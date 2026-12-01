@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: {{ namespace }}-quota
+  namespace: {{ namespace }}
+spec:
+  hard:
+    pods: "{{ quota_pods }}"
+    requests.cpu: "{{ quota_cpu }}"
+    requests.memory: "{{ quota_memory }}"
+    persistentvolumeclaims: "4"
+    requests.storage: "{{ quota_storage }}"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: {{ namespace }}-limits
+  namespace: {{ namespace }}
+spec:
+  limits:
+    - type: Container
+      defaultRequest: {cpu: 50m, memory: 96Mi}
+      default: {cpu: "{{ max_container_cpu }}", memory: "{{ max_container_memory }}"}

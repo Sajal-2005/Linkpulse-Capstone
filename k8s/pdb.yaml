@@ -1,0 +1,19 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: linkpulse-blue
+  namespace: linkpulse
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: linkpulse, variant: blue}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: linkpulse-green
+  namespace: linkpulse
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: linkpulse, variant: green}

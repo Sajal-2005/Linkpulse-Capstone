@@ -1,0 +1,44 @@
+---
+- name: Locate kubectl
+  ansible.builtin.command: which kubectl
+  register: kubectl_path
+  changed_when: false
+  failed_when: kubectl_path.rc != 0
+
+- name: Confirm the cluster answers
+  ansible.builtin.command: kubectl version --request-timeout=10s
+  register: cluster_version
+  changed_when: false
+
+- name: Wait for the node to be Ready
+  ansible.builtin.command: >-
+    kubectl wait --for=condition=Ready node --all --timeout=180s
+  changed_when: false
+
+- name: Create the application namespace
+  ansible.builtin.command: kubectl create namespace {{ namespace }}
+  register: namespace_create
+  failed_when: >-
+    namespace_create.rc != 0 and 'AlreadyExists' not in namespace_create.stderr
+  changed_when: "'created' in namespace_create.stdout"
+
+- name: Render namespace policies
+  ansible.builtin.template:
+    src: resource-policy.yaml.j2
+    dest: /tmp/linkpulse-policies.yaml
+    mode: "0644"
+
+- name: Apply quota and limit range
+  ansible.builtin.command: kubectl apply -f /tmp/linkpulse-policies.yaml
+  register: policy_apply
+  changed_when: >-
+    'created' in policy_apply.stdout or 'configured' in policy_apply.stdout
+
+- name: Read the applied quota
+  ansible.builtin.command: kubectl -n {{ namespace }} get resourcequota -o wide
+  register: quota_result
+  changed_when: false
+
+- name: Show quota summary
+  ansible.builtin.debug:
+    var: quota_result.stdout_lines

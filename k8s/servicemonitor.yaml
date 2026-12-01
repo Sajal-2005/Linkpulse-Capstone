@@ -1,0 +1,17 @@
+# Requires the Prometheus Operator CRDs. Without them, Prometheus in Compose
+# scrapes the NodePort 30090 directly (see monitoring/prometheus/prometheus.yml).
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: linkpulse
+  namespace: linkpulse
+  labels: {release: kube-prometheus-stack}
+spec:
+  namespaceSelector:
+    matchNames: [linkpulse]
+  selector:
+    matchLabels: {app: linkpulse}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 5s

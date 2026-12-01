@@ -1,0 +1,7 @@
+namespace: linkpulse
+quota_pods: "15"
+quota_cpu: "4"
+quota_memory: "6Gi"
+quota_storage: "10Gi"
+max_container_cpu: "500m"
+max_container_memory: "512Mi"

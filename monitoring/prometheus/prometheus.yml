@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+  external_labels:
+    platform: linkpulse-capstone
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: linkpulse-compose
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:8090"]
+        labels:
+          environment: compose
+
+  - job_name: linkpulse-kubernetes
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["host.docker.internal:30090"]
+        labels:
+          environment: kubernetes
+          variant: active
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

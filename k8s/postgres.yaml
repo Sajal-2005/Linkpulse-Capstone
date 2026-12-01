@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: linkpulse-db
+  namespace: linkpulse
+  labels: {app: linkpulse-db}
+spec:
+  clusterIP: None
+  selector: {app: linkpulse-db}
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: linkpulse-db
+  namespace: linkpulse
+spec:
+  serviceName: linkpulse-db
+  replicas: 1
+  selector:
+    matchLabels: {app: linkpulse-db}
+  template:
+    metadata:
+      labels: {app: linkpulse-db}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70
+        runAsGroup: 70
+        fsGroup: 70
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - name: postgres
+              containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: linkpulse
+            - name: POSTGRES_USER
+              value: linkpulse
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: linkpulse-secrets, key: POSTGRES_PASSWORD}
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          args:
+            - -c
+            - max_connections=60
+            - -c
+            - shared_buffers=128MB
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U linkpulse -d linkpulse"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U linkpulse -d linkpulse"]
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities: {drop: ["ALL"]}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 2Gi
